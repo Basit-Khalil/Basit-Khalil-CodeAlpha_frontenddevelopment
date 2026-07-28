@@ -1,0 +1,6 @@
+{
+  "name": "My Image Gallery",
+  "description": "A responsive vanilla HTML/CSS/JavaScript image gallery featuring category filtering, smooth transitions, keyboard navigation, and full-screen lightbox modal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

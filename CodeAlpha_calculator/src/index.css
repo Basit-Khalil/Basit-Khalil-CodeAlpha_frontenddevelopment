@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .bg-mesh {
+    background: 
+      radial-gradient(at 0% 0%, #3b82f6 0px, transparent 50%),
+      radial-gradient(at 100% 0%, #8b5cf6 0px, transparent 50%),
+      radial-gradient(at 100% 100%, #ec4899 0px, transparent 50%),
+      radial-gradient(at 0% 100%, #14b8a6 0px, transparent 50%);
+    filter: blur(65px);
+    opacity: 0.38;
+  }
+
+  .bg-mesh-light {
+    background: 
+      radial-gradient(at 0% 0%, #60a5fa 0px, transparent 50%),
+      radial-gradient(at 100% 0%, #a78bfa 0px, transparent 50%),
+      radial-gradient(at 100% 100%, #f472b6 0px, transparent 50%),
+      radial-gradient(at 0% 100%, #2dd4bf 0px, transparent 50%);
+    filter: blur(65px);
+    opacity: 0.45;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-display {
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-display-light {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+}

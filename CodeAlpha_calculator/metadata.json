@@ -1,0 +1,6 @@
+{
+  "name": "Calculator",
+  "description": "A sleek, responsive calculator supporting arithmetic operations, live result preview, keyboard navigation, history log, and memory functions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator - Made with ❤️ by Basit-Khalil</title>
+    <!-- Tailwind CSS CDN for zero dependency local execution -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app-container" className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center p-4 transition-colors duration-300 font-sans bg-[#0a0c14] text-slate-100" style="min-height: 100vh; background-color: #0a0c14; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; position: relative; overflow: hidden; color: #f8fafc;">
+      
+      <!-- Mesh Background -->
+      <div id="bg-mesh" class="absolute inset-0 pointer-events-none bg-mesh"></div>
+
+      <!-- App Shell Container -->
+      <div id="calculator-app-shell" class="relative z-10 w-full max-w-md mx-auto flex flex-col gap-4">
+        
+        <!-- Header Bar -->
+        <header id="app-header" class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30 backdrop-blur-md">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m-6 4h6m-6 4h6M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h1 id="app-title" class="text-lg font-bold tracking-tight text-white">Calculator</h1>
+              <p id="app-subtitle" class="text-xs text-white/50">Frosted Glass Edition</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Theme Toggle -->
+            <button
+              id="theme-toggle-btn"
+              onclick="toggleTheme()"
+              title="Toggle Light/Dark Theme"
+              class="p-2 rounded-xl border backdrop-blur-md transition-all bg-white/5 hover:bg-white/10 border-white/10 text-white/80 cursor-pointer"
+            >
+              <svg id="theme-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            </button>
+
+            <!-- Keyboard Help Toggle -->
+            <button
+              id="keyboard-help-btn"
+              onclick="toggleGuide()"
+              title="Keyboard Shortcuts"
+              class="p-2 rounded-xl border backdrop-blur-md transition-all bg-white/5 hover:bg-white/10 border-white/10 text-white/80 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Keyboard Guide Panel -->
+        <div id="keyboard-guide-panel" class="p-3.5 rounded-2xl text-xs space-y-2 glass-card text-white/80" style="display: none;">
+          <div class="font-semibold border-b border-white/10 pb-1.5 flex justify-between items-center text-white">
+            <span>Keyboard Controls</span>
+            <span class="text-[10px] text-white/40">Full physical keyboard support</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="flex justify-between"><span class="text-white/50">Numbers:</span> <kbd class="px-1.5 py-0.5 rounded border border-white/20 bg-white/10 font-mono">0-9</kbd></div>
+            <div class="flex justify-between"><span class="text-white/50">Operators:</span> <kbd class="px-1.5 py-0.5 rounded border border-white/20 bg-white/10 font-mono">+ - * /</kbd></div>
+            <div class="flex justify-between"><span class="text-white/50">Calculate:</span> <kbd class="px-1.5 py-0.5 rounded border border-white/20 bg-white/10 font-mono">Enter / =</kbd></div>
+            <div class="flex justify-between"><span class="text-white/50">Backspace:</span> <kbd class="px-1.5 py-0.5 rounded border border-white/20 bg-white/10 font-mono">Backspace</kbd></div>
+            <div class="flex justify-between"><span class="text-white/50">All Clear:</span> <kbd class="px-1.5 py-0.5 rounded border border-white/20 bg-white/10 font-mono">Esc / C</kbd></div>
+            <div class="flex justify-between"><span class="text-white/50">Parentheses:</span> <kbd class="px-1.5 py-0.5 rounded border border-white/20 bg-white/10 font-mono">( )</kbd></div>
+          </div>
+        </div>
+
+        <!-- Main Calculator Card -->
+        <main id="calculator-main-card" class="p-5 sm:p-6 rounded-[36px] transition-all duration-300 glass-card">
+          
+          <!-- Display Screen Area -->
+          <div id="calculator-display-container" class="relative glass-display p-5 rounded-2xl flex flex-col justify-between min-h-[175px] select-none overflow-hidden transition-all duration-200 shadow-inner">
+            
+            <!-- Display Top Bar -->
+            <div id="display-top-bar" class="flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 mr-1">
+                  <div class="w-2.5 h-2.5 rounded-full bg-red-500/80 shadow-sm"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80 shadow-sm"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-green-500/80 shadow-sm"></div>
+                </div>
+
+                <span id="memory-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono font-medium text-[10px] items-center gap-1 backdrop-blur-md" style="display: none;"></span>
+                
+                <span id="key-feedback-badge" class="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 font-mono text-[10px] items-center gap-1 backdrop-blur-md" style="display: none;">
+                  <span>⌨</span>
+                  <span id="key-feedback-text"></span>
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button id="toggle-scientific-btn" onclick="toggleScientific()" title="Scientific Functions" class="p-1.5 rounded-lg border backdrop-blur-md transition-all bg-white/5 hover:bg-white/10 text-white/60 border-white/10 hover:text-white cursor-pointer">
+                  ✨
+                </button>
+                <button id="toggle-sound-btn" onclick="toggleSound()" title="Audio Feedback" class="p-1.5 rounded-lg border backdrop-blur-md transition-all bg-blue-500/25 text-blue-200 border-blue-500/40 cursor-pointer">
+                  🔊
+                </button>
+                <button id="toggle-history-btn" onclick="toggleHistory()" title="History Drawer" class="p-1.5 rounded-lg border backdrop-blur-md transition-all bg-white/5 hover:bg-white/10 text-white/60 border-white/10 hover:text-white cursor-pointer">
+                  📜
+                </button>
+                <button id="copy-result-btn" onclick="copyResult()" title="Copy Result" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/60 border border-white/10 hover:text-white transition-all active:scale-95 backdrop-blur-md cursor-pointer">
+                  📋
+                </button>
+              </div>
+            </div>
+
+            <!-- Display Expression & Result -->
+            <div id="display-value-area" class="flex flex-col items-end justify-end mt-2 overflow-x-auto whitespace-nowrap no-scrollbar">
+              <div id="secondary-expression" class="text-white/40 text-sm font-mono min-h-[22px] tracking-wide overflow-x-auto w-full text-right"></div>
+              <div id="primary-display" class="font-mono font-light tracking-tight w-full text-right transition-all duration-150 drop-shadow-md text-4xl sm:text-5xl text-white">0</div>
+            </div>
+
+            <div id="copied-toast" class="absolute bottom-2 left-4 text-[11px] font-sans font-medium text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30 backdrop-blur-sm" style="display: none;">
+              Copied to clipboard!
+            </div>
+          </div>
+
+          <!-- History Drawer -->
+          <div id="history-drawer-panel" class="bg-black/25 border border-white/10 backdrop-blur-xl rounded-2xl p-4 my-3 overflow-hidden shadow-2xl" style="display: none;">
+            <div id="history-header" class="flex items-center justify-between pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold text-white/90">Calculation History</span>
+                <span id="history-count" class="text-xs bg-white/10 text-white/70 px-2 py-0.5 rounded-full font-mono border border-white/10">0</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="clearHistory()" title="Clear History" class="p-1.5 rounded-lg text-red-300 hover:text-red-200 hover:bg-red-500/20 border border-transparent hover:border-red-500/30 text-xs flex items-center gap-1 transition-all backdrop-blur-md cursor-pointer">
+                  Clear
+                </button>
+                <button onclick="toggleHistory()" class="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-all cursor-pointer">
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div id="history-items-list" class="max-h-[220px] overflow-y-auto mt-2 space-y-2 pr-1"></div>
+          </div>
+
+          <!-- Keypad Grid -->
+          <div id="calculator-keypad-container" class="flex flex-col gap-3 mt-4">
+            <!-- Scientific Grid -->
+            <div id="scientific-buttons-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-2 p-2 bg-slate-900/60 rounded-xl border border-slate-800/80" style="display: none;">
+              <button onclick="handleMemory('MC')" class="calc-btn py-2 px-1 rounded-lg border text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-emerald-300 border-white/10 backdrop-blur-md">MC</button>
+              <button onclick="handleMemory('MR')" class="calc-btn py-2 px-1 rounded-lg border text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-emerald-300 border-white/10 backdrop-blur-md">MR</button>
+              <button onclick="handleMemory('M+')" class="calc-btn py-2 px-1 rounded-lg border text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-emerald-300 border-white/10 backdrop-blur-md">M+</button>
+              <button onclick="handleMemory('M-')" class="calc-btn py-2 px-1 rounded-lg border text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-emerald-300 border-white/10 backdrop-blur-md">M-</button>
+              <button onclick="handleInput('(')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">(</button>
+              <button onclick="handleInput(')')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">)</button>
+              <button onclick="handleInput('^')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">x^y</button>
+              <button onclick="handleInput('√(')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">√x</button>
+              <button onclick="handleInput('π')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">π</button>
+              <button onclick="handleInput('e')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">e</button>
+              <button onclick="handleInput('sin(')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">sin</button>
+              <button onclick="handleInput('cos(')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">cos</button>
+              <button onclick="handleInput('tan(')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">tan</button>
+              <button onclick="handleInput('log(')" class="calc-btn py-2 px-1 rounded-lg border text-sm font-mono bg-white/5 hover:bg-white/10 text-amber-200 border-white/10 backdrop-blur-md">log</button>
+            </div>
+
+            <!-- Standard Grid -->
+            <div id="standard-buttons-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3">
+              <button onclick="clearAll()" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-red-500/20 hover:bg-red-500/30 text-red-300 border-red-500/30 backdrop-blur-md">AC</button>
+              <button onclick="backspace()" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-red-500/20 hover:bg-red-500/30 text-red-300 border-red-500/30 backdrop-blur-md">⌫</button>
+              <button onclick="handleInput('%')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-red-500/20 hover:bg-red-500/30 text-red-300 border-red-500/30 backdrop-blur-md">%</button>
+              <button onclick="handleInput('÷', 'operator')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 border-blue-500/35 backdrop-blur-md">÷</button>
+
+              <button onclick="handleInput('7')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">7</button>
+              <button onclick="handleInput('8')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">8</button>
+              <button onclick="handleInput('9')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">9</button>
+              <button onclick="handleInput('×', 'operator')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 border-blue-500/35 backdrop-blur-md">×</button>
+
+              <button onclick="handleInput('4')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">4</button>
+              <button onclick="handleInput('5')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">5</button>
+              <button onclick="handleInput('6')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">6</button>
+              <button onclick="handleInput('−', 'operator')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 border-blue-500/35 backdrop-blur-md">−</button>
+
+              <button onclick="handleInput('1')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">1</button>
+              <button onclick="handleInput('2')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">2</button>
+              <button onclick="handleInput('3')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">3</button>
+              <button onclick="handleInput('+', 'operator')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 border-blue-500/35 backdrop-blur-md">+</button>
+
+              <button onclick="handleInput('±')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">±</button>
+              <button onclick="handleInput('0')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">0</button>
+              <button onclick="handleInput('.')" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-medium flex items-center justify-center bg-white/5 hover:bg-white/10 text-white/90 border-white/10 backdrop-blur-md">.</button>
+              <button onclick="calculate()" class="calc-btn relative py-3.5 sm:py-4 rounded-xl border text-lg sm:text-xl font-semibold flex items-center justify-center bg-blue-500/35 hover:bg-blue-500/50 text-white border-blue-400/50 shadow-lg shadow-blue-500/20 backdrop-blur-md">=</button>
+            </div>
+          </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer id="app-footer" class="text-center text-[11px] pt-1 text-white/40">
+          Made with <span style="color: #f43f5e;">❤️</span> by Basit-Khalil
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- Script loading for local standalone execution -->
+    <script src="./script.js"></script>
+  </body>
+</html>
